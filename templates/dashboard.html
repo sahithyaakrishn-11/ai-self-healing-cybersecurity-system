@@ -1,0 +1,388 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- Metrics Row -->
+<div class="metrics-grid">
+    <div class="metric-card">
+        <div class="metric-label">Total Traffic</div>
+        <div class="metric-value" id="m-total">{{ metrics.total_traffic }}</div>
+    </div>
+    <div class="metric-card">
+        <div class="metric-label">Attacks Detected</div>
+        <div class="metric-value danger" id="m-attacks">{{ metrics.attacks_detected }}</div>
+    </div>
+    <div class="metric-card">
+        <div class="metric-label">Mitigated</div>
+        <div class="metric-value success" id="m-mitigated">{{ metrics.attacks_mitigated }}</div>
+    </div>
+    <div class="metric-card">
+        <div class="metric-label">Detection Rate</div>
+        <div class="metric-value" id="m-rate">{{ metrics.detection_rate }}%</div>
+    </div>
+    <div class="metric-card">
+        <div class="metric-label">Healing Rate</div>
+        <div class="metric-value success" id="m-healing">{{ metrics.healing_rate }}%</div>
+    </div>
+</div>
+
+
+<!-- Live Feed + Attack Distribution -->
+<div class="two-col">
+
+    <!-- LIVE FEED -->
+    <div class="panel">
+        <div class="section-label">Live Traffic Feed</div>
+        <div id="live-feed">
+            {% for r in records[:8] %}
+            <div class="feed-row">
+                <span class="feed-time">{{ r.detected_time }}</span>
+                <span class="feed-device" style="color:{{ '#e05252' if r.status == 'Attack' else '#1a1a18' }}">
+                    {{ r.device }}
+                </span>
+                {% if r.status == "Attack" %}
+                    <span class="badge badge-attack">Attack</span>
+                {% else %}
+                    <span class="badge badge-healthy">Healthy</span>
+                {% endif %}
+                <span class="feed-type">
+                    {{ r.attack_type if r.attack_type != "-" else "Normal" }}
+                </span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Attack Distribution Bars -->
+    <div class="panel">
+        <div class="section-label">Attack Distribution</div>
+
+        {% set colors = {
+            "DDoS": "#e05252",
+            "Port Scan": "#e8864a",
+            "Brute Force": "#c96fa0",
+            "SQL Injection": "#7f6fbd",
+            "Bot Traffic": "#3aaa8a"
+        } %}
+
+        {% if attack_values %}
+            {% set max_val = attack_values | max %}
+            {% for label in attack_labels %}
+                {% set val = attack_values[loop.index0] %}
+                {% set pct = ((val / max_val) * 100) | round | int %}
+                {% set key = label | replace(" ", "_") %}
+                <div class="bar-row">
+                    <span class="bar-label">{{ label }}</span>
+                    <div class="bar-track">
+                        <div class="bar-fill"
+                             id="bar-{{ key }}"
+                             style="width:{{ pct }}%; background:{{ colors.get(label, '#888') }}">
+                        </div>
+                    </div>
+                    <span class="bar-count" id="count-{{ key }}">{{ val }}</span>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p style="font-family:var(--mono);font-size:11px;color:var(--text-faint);">
+                No attacks detected yet.
+            </p>
+        {% endif %}
+    </div>
+
+</div>
+
+
+<!-- Charts Row -->
+<div class="three-col">
+
+    <div class="panel">
+        <div class="section-label">Attack Types</div>
+        <div style="position:relative;height:220px;">
+            <canvas id="attackChart"></canvas>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="section-label">Severity Distribution</div>
+        <div style="position:relative;height:220px;">
+            <canvas id="severityChart"></canvas>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="section-label">Attack Timeline</div>
+        <div style="position:relative;height:220px;">
+            <canvas id="timelineChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- Network Node Map -->
+<div class="panel">
+    <div class="section-label">Network Node Map</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+
+    {% set attacked_nodes = [] %}
+    {% for r in records[-30:] %}
+        {% if r.status == "Attack" and r.node not in attacked_nodes %}
+            {% set _ = attacked_nodes.append(r.node) %}
+        {% endif %}
+    {% endfor %}
+
+    {% for node_id, node_name in [
+        (1,"Firewall"),(2,"Router"),(3,"Web Server"),
+        (4,"Database Server"),(5,"Workstation"),
+        (6,"Mail Server"),(7,"File Server"),
+        (8,"Employee Laptop"),(9,"IoT Device"),
+        (10,"Backup Server")
+    ] %}
+    <div style="
+        border:1px solid {{ '#f5c6c6' if node_id in attacked_nodes else 'var(--border)' }};
+        background: {{ '#fff5f5' if node_id in attacked_nodes else 'var(--surface2)' }};
+        border-radius:8px;
+        padding:10px;
+        text-align:center;
+        min-width:100px;
+    ">
+        <div style="font-size:10px;">Node {{ node_id }}</div>
+        <div style="font-size:11px;">{{ node_name }}</div>
+        {% if node_id in attacked_nodes %}
+            <span class="badge badge-attack">Under Attack</span>
+        {% else %}
+            <span class="badge badge-healthy">Normal</span>
+        {% endif %}
+    </div>
+    {% endfor %}
+    </div>
+</div>
+
+
+<!-- Recent Traffic Table -->
+<div class="panel">
+    <div class="section-label">Recent Traffic</div>
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Device</th>
+            <th>Status</th>
+            <th>Type</th>
+            <th>Severity</th>
+            <th>Action</th>
+        </tr>
+        {% for r in records[-15:] | reverse %}
+        <tr>
+            <td>{{ r.index }}</td>
+            <td style="color:{{ '#e05252' if r.status == 'Attack' else '#1a1a18' }}">
+                {{ r.device }}
+            </td>
+            <td>
+                {% if r.status == "Attack" %}
+                    <span class="badge badge-attack">Attack</span>
+                {% else %}
+                    <span class="badge badge-healthy">Healthy</span>
+                {% endif %}
+            </td>
+            <td>{{ r.attack_type if r.attack_type != "-" else "Normal" }}</td>
+            <td>
+                {% if r.severity == "High" %}
+                    <span class="badge badge-high">High</span>
+                {% elif r.severity == "Medium" %}
+                    <span class="badge badge-medium">Medium</span>
+                {% elif r.severity == "Low" %}
+                    <span class="badge badge-low">Low</span>
+                {% else %}—{% endif %}
+            </td>
+            <td>{{ r.action if r.action != "-" else "—" }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+
+<!-- ===================== Chart.js ===================== -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+<script>
+// ── Data passed from Flask ──────────────────────────────────────────────────
+const attackLabels   = {{ attack_labels   | tojson }};
+const attackValues   = {{ attack_values   | tojson }};
+const severityLabels = {{ severity_labels | tojson }};
+const severityValues = {{ severity_values | tojson }};
+const timelineLabels = {{ timeline_labels | tojson }};
+const timelineValues = {{ timeline_values | tojson }};
+
+// ── Shared defaults ─────────────────────────────────────────────────────────
+Chart.defaults.font.family = "'Inter', 'Segoe UI', sans-serif";
+Chart.defaults.font.size   = 11;
+Chart.defaults.color       = "#666";
+
+// ── 1. Attack Types Bar Chart ───────────────────────────────────────────────
+const attackCtx = document.getElementById("attackChart").getContext("2d");
+
+const attackColorMap = {
+    "DDoS":          "#e05252",
+    "Port Scan":     "#e8864a",
+    "Brute Force":   "#c96fa0",
+    "SQL Injection": "#7f6fbd",
+    "Bot Traffic":   "#3aaa8a"
+};
+
+const attackChart = new Chart(attackCtx, {
+    type: "bar",
+    data: {
+        labels: attackLabels.length ? attackLabels : ["No Data"],
+        datasets: [{
+            label: "Count",
+            data:  attackValues.length ? attackValues : [0],
+            backgroundColor: attackLabels.map(l => attackColorMap[l] || "#3498db"),
+            borderRadius: 5,
+            borderSkipped: false
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: { stepSize: 1 },
+                grid: { color: "#f0f0f0" }
+            },
+            x: {
+                grid: { display: false }
+            }
+        }
+    }
+});
+
+// ── 2. Severity Pie Chart ───────────────────────────────────────────────────
+const severityCtx = document.getElementById("severityChart").getContext("2d");
+
+const severityColorMap = {
+    "High":   "#e05252",
+    "Medium": "#e8864a",
+    "Low":    "#3aaa8a"
+};
+
+const severityChart = new Chart(severityCtx, {
+    type: "doughnut",
+    data: {
+        labels: severityLabels.length ? severityLabels : ["No Data"],
+        datasets: [{
+            data: severityValues.length ? severityValues : [1],
+            backgroundColor: severityLabels.length
+                ? severityLabels.map(l => severityColorMap[l] || "#ccc")
+                : ["#e0e0e0"],
+            borderWidth: 2,
+            borderColor: "#fff"
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                position: "bottom",
+                labels: { boxWidth: 12, padding: 10 }
+            }
+        },
+        cutout: "60%"
+    }
+});
+
+// ── 3. Attack Timeline Line Chart ───────────────────────────────────────────
+const timelineCtx = document.getElementById("timelineChart").getContext("2d");
+
+const timelineChart = new Chart(timelineCtx, {
+    type: "line",
+    data: {
+        labels: timelineLabels.length ? timelineLabels : ["—"],
+        datasets: [{
+            label: "Events",
+            data:  timelineValues.length ? timelineValues : [0],
+            borderColor:     "#e05252",
+            backgroundColor: "rgba(224,82,82,0.08)",
+            borderWidth: 2,
+            pointRadius: 3,
+            pointBackgroundColor: "#e05252",
+            fill: true,
+            tension: 0.3
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: { stepSize: 1 },
+                grid: { color: "#f0f0f0" }
+            },
+            x: {
+                ticks: {
+                    maxTicksLimit: 6,
+                    maxRotation: 45
+                },
+                grid: { display: false }
+            }
+        }
+    }
+});
+
+
+// ── SocketIO live updates ────────────────────────────────────────────────────
+const socket = io();
+
+// Metrics
+socket.on("update_metrics", function(d) {
+    document.getElementById("m-total").textContent     = d.total_traffic;
+    document.getElementById("m-attacks").textContent   = d.attacks_detected;
+    document.getElementById("m-mitigated").textContent = d.attacks_mitigated;
+    document.getElementById("m-rate").textContent      = d.detection_rate + "%";
+    document.getElementById("m-healing").textContent   = d.healing_rate + "%";
+});
+
+// Live feed row
+socket.on("new_packet", function(d) {
+    const feed  = document.getElementById("live-feed");
+    const color = d.status === "Attack" ? "#e05252" : "#1a1a18";
+    const badge = d.status === "Attack"
+        ? `<span class="badge badge-attack">Attack</span>`
+        : `<span class="badge badge-healthy">Healthy</span>`;
+    const type  = (d.attack_type && d.attack_type !== "-") ? d.attack_type : "Normal";
+
+    const row = document.createElement("div");
+    row.className = "feed-row";
+    row.innerHTML = `
+        <span class="feed-time">${d.time}</span>
+        <span class="feed-device" style="color:${color}">${d.device}</span>
+        ${badge}
+        <span class="feed-type">${type}</span>
+    `;
+
+    feed.prepend(row);
+
+    // Keep only 8 rows
+    while (feed.children.length > 8) {
+        feed.removeChild(feed.lastChild);
+    }
+});
+
+// Update attack bar chart live
+socket.on("update_bars", function(d) {
+    attackChart.data.labels                         = d.labels;
+    attackChart.data.datasets[0].data               = d.values;
+    attackChart.data.datasets[0].backgroundColor    = d.labels.map(l => attackColorMap[l] || "#3498db");
+    attackChart.update();
+});
+</script>
+
+{% endblock %}

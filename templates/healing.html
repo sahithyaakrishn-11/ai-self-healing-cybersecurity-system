@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="metrics-grid">
+    <div class="metric-card">
+        <div class="metric-label">Total Mitigated</div>
+        <div class="metric-value success">{{ records | length }}</div>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-label">Blacklisted IPs</div>
+        <div class="metric-value danger">{{ blacklisted_ips | length }}</div>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-label">Isolated Nodes</div>
+        <div class="metric-value warning">{{ isolated_nodes | length }}</div>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-label">Healing Rate</div>
+        <div class="metric-value success">100%</div>
+    </div>
+</div>
+
+
+<!-- 🔐 Blacklisted + Isolated -->
+{% if blacklisted_ips or isolated_nodes %}
+<div class="two-col" style="margin-bottom:16px;">
+
+    {% if blacklisted_ips %}
+    <div class="panel">
+        <div class="section-label">Blacklisted IPs</div>
+        <table>
+            <tr>
+                <th>#</th>
+                <th>IP Address</th>
+                <th>Status</th>
+            </tr>
+
+            {% for ip in blacklisted_ips %}
+            <tr>
+                <td>{{ loop.index }}</td>
+
+                <!-- 🔴 Highlight -->
+                <td style="color:#e05252;">
+                    {{ ip }}
+                </td>
+
+                <td>
+                    <span class="badge badge-attack">Blocked</span>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% endif %}
+
+
+    {% if isolated_nodes %}
+    <div class="panel">
+        <div class="section-label">Isolated Nodes</div>
+        <table>
+            <tr>
+                <th>#</th>
+                <th>Node</th>
+                <th>Status</th>
+            </tr>
+
+            {% for node in isolated_nodes %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ node }}</td>
+                <td>
+                    <span class="badge badge-medium">Isolated</span>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% endif %}
+
+</div>
+{% endif %}
+
+
+<!-- 🔥 Healing Actions -->
+<div class="panel">
+    <div class="section-label">Self-Healing Actions Taken</div>
+
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Device (IP)</th>
+            <th>Attack Type</th>
+            <th>Severity</th>
+            <th>Action Taken</th>
+            <th>Detected At</th>
+            <th>Healed At</th>
+        </tr>
+
+        {% set atk_colors = {
+            "DDoS": "#e05252",
+            "Port Scan": "#e8864a",
+            "Brute Force": "#c96fa0",
+            "SQL Injection": "#7f6fbd",
+            "Bot Traffic": "#3aaa8a",
+            "TCP": "#4a7fbd",
+            "UDP": "#3aaa8a"
+        } %}
+
+        {% for r in records %}
+        <tr>
+            <td>{{ r.index }}</td>
+
+            <!-- 🔴 Highlight attacker -->
+            <td style="color:#e05252;">
+                {{ r.device }}
+            </td>
+
+            <!-- 📡 Attack / Protocol -->
+            <td>
+                <span style="
+                    display:inline-block;
+                    font-family:var(--mono);
+                    font-size:10px;
+                    padding:3px 9px;
+                    border-radius:5px;
+                    background:{{ atk_colors.get(r.attack_type, '#888') }}22;
+                    color:{{ atk_colors.get(r.attack_type, '#888') }};
+                ">
+                    {{ r.attack_type }}
+                </span>
+            </td>
+
+            <!-- Severity -->
+            <td>
+                {% if r.severity == "High" %}
+                    <span class="badge badge-high">High</span>
+                {% elif r.severity == "Medium" %}
+                    <span class="badge badge-medium">Medium</span>
+                {% else %}
+                    <span class="badge badge-low">Low</span>
+                {% endif %}
+            </td>
+
+            <!-- Action -->
+            <td style="font-size:11px;">
+                {{ r.action }}
+            </td>
+
+            <!-- Times -->
+            <td>{{ r.detected_time }}</td>
+            <td>{{ r.healed_time if r.healed_time != "-" else "—" }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

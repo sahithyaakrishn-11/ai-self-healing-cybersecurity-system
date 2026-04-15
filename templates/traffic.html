@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{% set attack_count  = records | selectattr("status", "equalto", "Attack")  | list | length %}
+{% set healthy_count = records | selectattr("status", "equalto", "Healthy") | list | length %}
+
+<!-- Metrics -->
+<div class="metrics-grid">
+    <div class="metric-card">
+        <div class="metric-label">Total Packets</div>
+        <div class="metric-value">{{ records | length }}</div>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-label">Healthy</div>
+        <div class="metric-value success">{{ healthy_count }}</div>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-label">Attacks</div>
+        <div class="metric-value danger">{{ attack_count }}</div>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-label">Healthy Rate</div>
+        <div class="metric-value success">
+            {% if records | length > 0 %}
+                {{ ((healthy_count / (records | length)) * 100) | round(1) }}%
+            {% else %}0%{% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Traffic Table -->
+<div class="panel">
+    <div class="section-label">All Network Traffic</div>
+
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Device (IP)</th>
+            <th>Status</th>
+            <th>Protocol / Type</th>
+            <th>Packet Size</th>
+            <th>Protocol Code</th>
+            <th>Severity</th>
+            <th>Detected At</th>
+        </tr>
+
+        {% for r in records %}
+        <tr>
+            <td>{{ r.index }}</td>
+
+            <!-- 🔴 Highlight attacker IP -->
+            <td style="color:{{ '#e05252' if r.status == 'Attack' else '#1a1a18' }}">
+                {{ r.device }}
+            </td>
+
+            <td>
+                {% if r.status == "Attack" %}
+                    <span class="badge badge-attack">Attack</span>
+                {% else %}
+                    <span class="badge badge-healthy">Healthy</span>
+                {% endif %}
+            </td>
+
+            <!-- 🔥 Show protocol or attack -->
+            <td>
+                {{ r.attack_type if r.attack_type != "-" else "Normal" }}
+            </td>
+
+            <!-- 🧠 Real meaning -->
+            <td>{{ r.feature1 }}</td>
+            <td>{{ r.feature2 }}</td>
+
+            <td>
+                {% if r.severity == "High" %}
+                    <span class="badge badge-high">High</span>
+                {% elif r.severity == "Medium" %}
+                    <span class="badge badge-medium">Medium</span>
+                {% elif r.severity == "Low" %}
+                    <span class="badge badge-low">Low</span>
+                {% else %}
+                    —
+                {% endif %}
+            </td>
+
+            <td>{{ r.detected_time }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

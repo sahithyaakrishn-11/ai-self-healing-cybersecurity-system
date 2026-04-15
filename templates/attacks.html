@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="metrics-grid">
+    <div class="metric-card">
+        <div class="metric-label">Total Attacks</div>
+        <div class="metric-value danger">{{ records | length }}</div>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-label">High Severity</div>
+        <div class="metric-value danger">
+            {{ records | selectattr("severity", "equalto", "High") | list | length }}
+        </div>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-label">Medium Severity</div>
+        <div class="metric-value warning">
+            {{ records | selectattr("severity", "equalto", "Medium") | list | length }}
+        </div>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-label">Low Severity</div>
+        <div class="metric-value success">
+            {{ records | selectattr("severity", "equalto", "Low") | list | length }}
+        </div>
+    </div>
+</div>
+
+
+<div class="panel">
+    <div class="section-label">Detected Attacks</div>
+
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Device (IP)</th>
+            <th>Attack Type</th>
+            <th>Severity</th>
+            <th>Risk Score</th>
+            <th>Reason</th>
+            <th>Action Taken</th>
+            <th>Detected At</th>
+        </tr>
+
+        {% set atk_colors = {
+            "DDoS":          "#e05252",
+            "Port Scan":     "#e8864a",
+            "Brute Force":   "#c96fa0",
+            "SQL Injection": "#7f6fbd",
+            "Bot Traffic":   "#3aaa8a",
+            "TCP":           "#4a7fbd",
+            "UDP":           "#3aaa8a"
+        } %}
+
+        {% for r in records %}
+        <tr>
+            <td>{{ r.index }}</td>
+
+            <!-- 🔴 Highlight attacker -->
+            <td style="color:#e05252;">
+                {{ r.device }}
+            </td>
+
+            <!-- 🔥 Attack / Protocol -->
+            <td>
+                <span style="
+                    display:inline-block;
+                    font-family:var(--mono);
+                    font-size:10px;
+                    padding:3px 9px;
+                    border-radius:5px;
+                    background:{{ atk_colors.get(r.attack_type, '#888') }}22;
+                    color:{{ atk_colors.get(r.attack_type, '#888') }};
+                ">
+                    {{ r.attack_type }}
+                </span>
+            </td>
+
+            <!-- Severity -->
+            <td>
+                {% if r.severity == "High" %}
+                    <span class="badge badge-high">High</span>
+                {% elif r.severity == "Medium" %}
+                    <span class="badge badge-medium">Medium</span>
+                {% else %}
+                    <span class="badge badge-low">Low</span>
+                {% endif %}
+            </td>
+
+            <!-- Risk -->
+            <td>{{ r.risk_score if r.risk_score else "—" }}</td>
+
+            <!-- Reason -->
+            <td style="font-size:11px;color:var(--text-muted);">
+                {{ r.reason }}
+            </td>
+
+            <!-- Action -->
+            <td style="font-size:11px;">
+                {{ r.action }}
+            </td>
+
+            <!-- Time -->
+            <td>{{ r.detected_time }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+</div>
+
+{% endblock %}

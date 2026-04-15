@@ -1,0 +1,201 @@
+index,node,device,status,feature1,feature2,attack_type,severity,risk_score,action,reason,detected_time,healed_time
+1,3,Web Server,Attack,74.35,108.76,DDoS,Low,0,Warning Generated,Traffic spike — bandwidth threshold exceeded,12:28:33,12:28:43
+2,2,Router,Attack,101.87,99.65,SQL Injection,Low,0,Warning Generated,Suspicious query pattern in request,12:28:43,12:28:48
+3,4,Database Server,Healthy,42.54,70.23,-,-,0,-,-,12:28:52,-
+4,8,Employee Laptop,Healthy,80.47,33.0,-,-,0,-,-,12:28:57,-
+5,7,File Server,Attack,77.73,55.76,Brute Force,High,0,Blocking IP & Isolating Node,Multiple failed login attempts detected,12:29:17,12:29:30
+6,3,Web Server,Healthy,40.38,113.05,-,-,0,-,-,12:29:32,-
+7,6,Mail Server,Healthy,112.45,65.06,-,-,0,-,-,12:29:43,-
+8,2,Router,Healthy,104.72,34.73,-,-,0,-,-,12:29:57,-
+9,5,Workstation,Healthy,96.46,31.93,-,-,0,-,-,12:30:09,-
+10,3,Web Server,Healthy,117.3,21.62,-,-,0,-,-,12:30:23,-
+11,3,Web Server,Healthy,101.4,33.03,-,-,0,-,-,12:30:28,-
+12,3,Web Server,Healthy,38.85,105.55,-,-,0,-,-,12:30:37,-
+13,9,IoT Device,Healthy,39.57,49.25,-,-,0,-,-,12:30:49,-
+14,9,IoT Device,Healthy,92.64,77.63,-,-,0,-,-,12:31:06,-
+15,4,Database Server,Healthy,30.21,89.54,-,-,0,-,-,12:31:20,-
+16,1,Firewall,Healthy,83.78,27.86,-,-,0,-,-,12:31:39,-
+17,3,Web Server,Healthy,76.48,34.43,-,-,0,-,-,12:31:57,-
+18,9,IoT Device,Attack,97.04,67.88,DDoS,High,0,Blocking IP & Isolating Node,Traffic spike — bandwidth threshold exceeded,12:32:07,12:32:14
+19,2,Router,Healthy,44.87,76.08,-,-,0,-,-,12:32:25,-
+20,9,IoT Device,Attack,86.27,20.25,DDoS,Low,0,Warning Generated,Traffic spike — bandwidth threshold exceeded,12:32:36,12:32:42
+21,2,Router,Healthy,105.1,27.57,-,-,0,-,-,12:32:47,-
+22,1,Firewall,Healthy,44.0,85.35,-,-,0,-,-,12:33:01,-
+23,8,Employee Laptop,Attack,108.85,81.16,Bot Traffic,Medium,0,Rate Limiting,Automated request pattern detected,12:33:21,12:33:36
+24,8,Employee Laptop,Attack,107.16,49.28,Bot Traffic,Medium,0,Rate Limiting,Automated request pattern detected,12:33:29,12:33:42
+25,8,Employee Laptop,Attack,43.93,62.09,Bot Traffic,Low,0,Warning Generated,Automated request pattern detected,12:33:47,12:34:00
+26,8,Employee Laptop,Attack,93.61,48.34,Bot Traffic,Low,0,Warning Generated,Automated request pattern detected,12:33:51,12:33:57
+27,7,File Server,Healthy,56.33,22.29,-,-,0,-,-,12:34:09,-
+28,1,Firewall,Attack,86.41,40.03,Port Scan,Medium,0,Rate Limiting,Abnormal port scanning behaviour detected,12:34:22,12:34:27
+29,9,IoT Device,Healthy,97.0,40.97,-,-,0,-,-,12:34:35,-
+30,1,Firewall,Attack,67.35,31.76,Port Scan,High,0,Blocking IP & Isolating Node,Abnormal port scanning behaviour detected,12:34:53,12:35:00
+31,10,Backup Server,Healthy,113.11,106.56,-,-,0,-,-,12:34:56,-
+32,2,Router,Healthy,65.54,23.52,-,-,0,-,-,12:35:15,-
+33,2,Router,Healthy,61.5,114.54,-,-,0,-,-,12:35:33,-
+34,9,IoT Device,Healthy,71.46,38.96,-,-,0,-,-,12:35:44,-
+35,9,IoT Device,Healthy,64.9,96.86,-,-,0,-,-,12:35:53,-
+36,8,Employee Laptop,Healthy,50.08,49.05,-,-,0,-,-,12:35:56,-
+37,6,Mail Server,Healthy,111.98,95.92,-,-,0,-,-,12:36:13,-
+38,5,Workstation,Healthy,35.65,63.52,-,-,0,-,-,12:36:25,-
+39,10,Backup Server,Healthy,65.66,48.17,-,-,0,-,-,12:36:45,-
+40,2,Router,Healthy,22.31,30.94,-,-,0,-,-,12:36:59,-
+41,6,Mail Server,Healthy,22.33,98.05,-,-,0,-,-,12:37:10,-
+42,10,Backup Server,Healthy,32.29,107.79,-,-,0,-,-,12:37:27,-
+43,1,Firewall,Attack,104.73,82.76,Port Scan,Medium,0,Rate Limiting,Abnormal port scanning behaviour detected,12:37:32,12:37:46
+44,5,Workstation,Healthy,63.62,37.08,-,-,0,-,-,12:37:43,-
+45,5,Workstation,Healthy,38.41,110.12,-,-,0,-,-,12:37:55,-
+46,3,Web Server,Healthy,45.36,36.21,-,-,0,-,-,12:37:57,-
+47,4,Database Server,Healthy,90.57,86.71,-,-,0,-,-,12:38:10,-
+48,9,IoT Device,Healthy,117.75,71.07,-,-,0,-,-,12:38:21,-
+49,6,Mail Server,Healthy,90.15,70.94,-,-,0,-,-,12:38:25,-
+50,9,IoT Device,Healthy,81.34,68.29,-,-,0,-,-,12:38:32,-
+51,9,IoT Device,Healthy,92.28,37.2,-,-,0,-,-,12:38:43,-
+52,3,Web Server,Healthy,76.18,50.26,-,-,0,-,-,12:38:54,-
+53,3,Web Server,Healthy,60.86,98.11,-,-,0,-,-,12:38:59,-
+54,8,Employee Laptop,Healthy,109.49,112.13,-,-,0,-,-,12:39:17,-
+55,7,File Server,Healthy,74.02,89.87,-,-,0,-,-,12:39:33,-
+56,3,Web Server,Healthy,60.64,35.92,-,-,0,-,-,12:39:39,-
+57,6,Mail Server,Healthy,92.92,94.69,-,-,0,-,-,12:39:52,-
+58,1,Firewall,Attack,55.79,78.69,Port Scan,High,0,Blocking IP & Isolating Node,Abnormal port scanning behaviour detected,12:40:03,12:40:11
+59,2,Router,Healthy,52.56,21.41,-,-,0,-,-,12:40:09,-
+60,10,Backup Server,Healthy,109.12,95.43,-,-,0,-,-,12:40:25,-
+61,2,Router,Healthy,57.41,110.32,-,-,0,-,-,12:40:38,-
+62,1,Firewall,Attack,74.8,38.19,Port Scan,Low,0,Warning Generated,Abnormal port scanning behaviour detected,12:40:50,12:41:03
+63,1,Firewall,Attack,104.26,51.97,Port Scan,Medium,0,Rate Limiting,Abnormal port scanning behaviour detected,12:40:59,12:41:14
+64,5,Workstation,Healthy,88.75,47.38,-,-,0,-,-,12:41:05,-
+65,10,Backup Server,Healthy,112.84,28.67,-,-,0,-,-,12:41:12,-
+66,9,IoT Device,Healthy,98.93,117.85,-,-,0,-,-,12:41:14,-
+67,9,IoT Device,Healthy,30.55,100.57,-,-,0,-,-,12:41:30,-
+68,10,Backup Server,Healthy,94.46,27.94,-,-,0,-,-,12:41:39,-
+69,2,Router,Attack,95.73,94.69,Bot Traffic,High,0,Blocking IP & Isolating Node,Automated request pattern detected,12:41:53,12:42:08
+70,1,Firewall,Healthy,58.79,39.14,-,-,0,-,-,12:42:03,-
+71,2,Router,Attack,33.97,81.52,Bot Traffic,Medium,0,Rate Limiting,Automated request pattern detected,12:42:19,12:42:32
+72,3,Web Server,Healthy,49.19,96.55,-,-,0,-,-,12:42:26,-
+73,3,Web Server,Healthy,24.54,32.67,-,-,0,-,-,12:42:37,-
+74,2,Router,Attack,112.27,108.49,Bot Traffic,High,0,Blocking IP & Isolating Node,Automated request pattern detected,12:42:40,12:42:45
+75,9,IoT Device,Healthy,83.89,107.17,-,-,0,-,-,12:42:48,-
+76,2,Router,Attack,38.87,75.91,Bot Traffic,Low,0,Warning Generated,Automated request pattern detected,12:42:54,12:42:59
+77,1,Firewall,Healthy,29.75,31.41,-,-,0,-,-,12:42:57,-
+78,6,Mail Server,Healthy,96.56,74.16,-,-,0,-,-,12:43:04,-
+79,2,Router,Attack,82.36,72.54,Bot Traffic,High,0,Blocking IP & Isolating Node,Automated request pattern detected,12:43:13,12:43:21
+80,3,Web Server,Healthy,38.07,101.4,-,-,0,-,-,12:43:16,-
+81,7,File Server,Healthy,102.84,76.8,-,-,0,-,-,12:43:19,-
+82,6,Mail Server,Healthy,50.24,46.28,-,-,0,-,-,12:43:39,-
+83,4,Database Server,Healthy,27.58,46.44,-,-,0,-,-,12:43:50,-
+84,9,IoT Device,Healthy,108.42,102.77,-,-,0,-,-,12:44:06,-
+85,1,Firewall,Healthy,54.76,91.64,-,-,0,-,-,12:44:11,-
+86,3,Web Server,Healthy,56.56,56.42,-,-,0,-,-,12:44:25,-
+87,1,Firewall,Healthy,36.14,97.45,-,-,0,-,-,12:44:28,-
+88,8,Employee Laptop,Healthy,23.07,86.97,-,-,0,-,-,12:44:40,-
+89,7,File Server,Healthy,82.59,61.28,-,-,0,-,-,12:44:49,-
+90,7,File Server,Healthy,60.69,40.67,-,-,0,-,-,12:45:07,-
+91,6,Mail Server,Healthy,66.5,92.91,-,-,0,-,-,12:45:21,-
+92,3,Web Server,Healthy,46.32,31.89,-,-,0,-,-,12:45:36,-
+93,7,File Server,Healthy,86.61,69.06,-,-,0,-,-,12:45:53,-
+94,3,Web Server,Healthy,96.78,107.7,-,-,0,-,-,12:45:56,-
+95,6,Mail Server,Healthy,56.27,64.13,-,-,0,-,-,12:46:15,-
+96,2,Router,Attack,55.81,78.04,Bot Traffic,Low,0,Warning Generated,Automated request pattern detected,12:46:21,12:46:29
+97,5,Workstation,Healthy,34.89,23.26,-,-,0,-,-,12:46:39,-
+98,1,Firewall,Healthy,116.92,105.98,-,-,0,-,-,12:46:58,-
+99,7,File Server,Healthy,107.61,67.81,-,-,0,-,-,12:47:15,-
+100,7,File Server,Healthy,34.97,118.89,-,-,0,-,-,12:47:24,-
+101,6,Mail Server,Healthy,107.09,22.04,-,-,0,-,-,12:47:43,-
+102,6,Mail Server,Attack,85.09,44.52,SQL Injection,Medium,0,Rate Limiting,Suspicious query pattern in request,12:47:50,12:47:59
+103,8,Employee Laptop,Healthy,98.15,97.03,-,-,0,-,-,12:47:58,-
+104,1,Firewall,Healthy,87.98,80.75,-,-,0,-,-,12:48:05,-
+105,8,Employee Laptop,Healthy,64.46,24.02,-,-,0,-,-,12:48:24,-
+106,5,Workstation,Healthy,57.0,63.42,-,-,0,-,-,12:48:31,-
+107,3,Web Server,Healthy,45.02,40.72,-,-,0,-,-,12:48:51,-
+108,8,Employee Laptop,Healthy,81.19,27.68,-,-,0,-,-,12:48:54,-
+109,2,Router,Healthy,97.58,69.52,-,-,0,-,-,12:49:01,-
+110,4,Database Server,Healthy,53.17,112.84,-,-,0,-,-,12:49:10,-
+111,1,Firewall,Healthy,25.72,102.67,-,-,0,-,-,12:49:24,-
+112,6,Mail Server,Attack,38.63,72.76,SQL Injection,Medium,0,Rate Limiting,Suspicious query pattern in request,12:49:28,12:49:35
+113,4,Database Server,Healthy,51.33,114.7,-,-,0,-,-,12:49:34,-
+114,5,Workstation,Healthy,92.94,88.29,-,-,0,-,-,12:49:38,-
+115,10,Backup Server,Attack,46.93,33.08,SQL Injection,Medium,0,Rate Limiting,Suspicious query pattern in request,12:49:55,12:50:02
+116,7,File Server,Healthy,25.29,66.2,-,-,0,-,-,12:50:15,-
+117,9,IoT Device,Healthy,101.47,22.78,-,-,0,-,-,12:50:22,-
+118,7,File Server,Attack,100.9,82.01,Brute Force,Low,0,Warning Generated,Multiple failed login attempts detected,12:50:34,12:50:46
+119,3,Web Server,Healthy,83.17,83.16,-,-,0,-,-,12:50:40,-
+120,3,Web Server,Healthy,114.19,56.32,-,-,0,-,-,12:50:45,-
+121,8,Employee Laptop,Healthy,69.56,26.77,-,-,0,-,-,12:51:00,-
+122,10,Backup Server,Attack,81.1,87.03,Bot Traffic,Medium,0,Rate Limiting,Automated request pattern detected,12:51:07,12:51:16
+123,6,Mail Server,Healthy,25.71,112.14,-,-,0,-,-,12:51:19,-
+124,8,Employee Laptop,Healthy,93.48,99.63,-,-,0,-,-,12:51:25,-
+125,1,Firewall,Healthy,70.94,119.59,-,-,0,-,-,12:51:35,-
+126,2,Router,Healthy,48.41,46.05,-,-,0,-,-,12:51:37,-
+127,10,Backup Server,Attack,98.5,24.31,Bot Traffic,Medium,0,Rate Limiting,Automated request pattern detected,12:51:44,12:51:51
+128,8,Employee Laptop,Healthy,81.06,86.55,-,-,0,-,-,12:52:03,-
+129,5,Workstation,Healthy,68.95,119.12,-,-,0,-,-,12:52:10,-
+130,6,Mail Server,Healthy,94.63,89.61,-,-,0,-,-,12:52:18,-
+131,7,File Server,Healthy,77.69,40.71,-,-,0,-,-,12:52:20,-
+132,1,Firewall,Healthy,99.86,95.68,-,-,0,-,-,12:52:23,-
+133,5,Workstation,Healthy,57.59,85.3,-,-,0,-,-,12:52:29,-
+134,10,Backup Server,Attack,105.44,114.41,Bot Traffic,Low,0,Warning Generated,Automated request pattern detected,12:52:32,12:52:46
+135,10,Backup Server,Attack,87.49,91.63,Bot Traffic,High,0,Blocking IP & Isolating Node,Automated request pattern detected,12:52:34,12:52:39
+136,5,Workstation,Healthy,21.48,38.39,-,-,0,-,-,12:52:46,-
+137,3,Web Server,Healthy,83.52,93.27,-,-,0,-,-,12:52:49,-
+138,6,Mail Server,Attack,54.36,116.09,Brute Force,Low,0,Warning Generated,Multiple failed login attempts detected,12:53:00,12:53:12
+139,2,Router,Healthy,80.69,83.23,-,-,0,-,-,12:53:03,-
+140,7,File Server,Healthy,73.34,91.61,-,-,0,-,-,12:53:06,-
+141,4,Database Server,Healthy,112.85,73.23,-,-,0,-,-,12:53:20,-
+142,3,Web Server,Healthy,109.41,58.52,-,-,0,-,-,12:53:40,-
+143,10,Backup Server,Healthy,89.84,23.25,-,-,0,-,-,12:54:00,-
+144,6,Mail Server,Attack,35.28,26.7,Brute Force,Low,0,Warning Generated,Multiple failed login attempts detected,12:54:02,12:54:09
+145,8,Employee Laptop,Healthy,81.29,44.12,-,-,0,-,-,12:54:04,-
+146,3,Web Server,Healthy,91.42,119.27,-,-,0,-,-,12:54:17,-
+147,1,Firewall,Attack,69.1,76.86,Port Scan,Low,0,Warning Generated,Abnormal port scanning behaviour detected,12:54:31,12:54:37
+148,7,File Server,Attack,34.72,78.53,Bot Traffic,Medium,0,Rate Limiting,Automated request pattern detected,12:54:49,12:55:00
+149,1,Firewall,Healthy,77.94,105.51,-,-,0,-,-,12:55:00,-
+150,5,Workstation,Healthy,56.2,95.64,-,-,0,-,-,12:55:09,-
+151,6,Mail Server,Healthy,74.5,56.44,-,-,0,-,-,12:55:26,-
+152,5,Workstation,Healthy,33.65,82.48,-,-,0,-,-,12:55:30,-
+153,7,File Server,Attack,51.86,25.51,Bot Traffic,Medium,0,Rate Limiting,Automated request pattern detected,12:55:36,12:55:45
+154,9,IoT Device,Healthy,32.95,42.37,-,-,0,-,-,12:55:54,-
+155,6,Mail Server,Attack,79.48,71.27,DDoS,Medium,0,Rate Limiting,Traffic spike — bandwidth threshold exceeded,12:56:04,12:56:18
+156,10,Backup Server,Attack,76.81,100.02,SQL Injection,High,0,Blocking IP & Isolating Node,Suspicious query pattern in request,12:56:13,12:56:20
+157,2,Router,Healthy,104.02,100.06,-,-,0,-,-,12:56:28,-
+158,1,Firewall,Healthy,103.7,82.24,-,-,0,-,-,12:56:33,-
+159,8,Employee Laptop,Healthy,84.32,99.09,-,-,0,-,-,12:56:46,-
+160,7,File Server,Healthy,96.74,95.49,-,-,0,-,-,12:56:49,-
+161,9,IoT Device,Healthy,23.26,49.7,-,-,0,-,-,12:56:56,-
+162,2,Router,Healthy,33.31,117.17,-,-,0,-,-,12:57:02,-
+163,5,Workstation,Healthy,31.38,90.94,-,-,0,-,-,12:57:10,-
+164,8,Employee Laptop,Healthy,35.23,71.0,-,-,0,-,-,12:57:17,-
+165,10,Backup Server,Attack,100.01,95.11,SQL Injection,High,0,Blocking IP & Isolating Node,Suspicious query pattern in request,12:57:32,12:57:41
+166,2,Router,Healthy,22.67,75.64,-,-,0,-,-,12:57:40,-
+167,4,Database Server,Healthy,74.81,46.12,-,-,0,-,-,12:57:59,-
+168,4,Database Server,Healthy,24.22,97.66,-,-,0,-,-,12:58:12,-
+169,2,Router,Healthy,111.16,37.97,-,-,0,-,-,12:58:16,-
+170,9,IoT Device,Healthy,97.26,100.95,-,-,0,-,-,12:58:21,-
+171,10,Backup Server,Attack,28.67,71.58,SQL Injection,Low,0,Warning Generated,Suspicious query pattern in request,12:58:38,12:58:43
+172,10,Backup Server,Attack,117.75,104.72,SQL Injection,High,0,Blocking IP & Isolating Node,Suspicious query pattern in request,12:58:40,12:58:54
+173,7,File Server,Healthy,92.79,39.09,-,-,0,-,-,12:58:54,-
+174,7,File Server,Healthy,114.8,74.75,-,-,0,-,-,12:59:14,-
+175,9,IoT Device,Healthy,73.1,59.18,-,-,0,-,-,12:59:21,-
+176,7,File Server,Healthy,106.86,110.87,-,-,0,-,-,12:59:39,-
+177,10,Backup Server,Attack,44.0,84.45,SQL Injection,Low,0,Warning Generated,Suspicious query pattern in request,12:59:54,13:00:02
+178,5,Workstation,Healthy,96.61,49.61,-,-,0,-,-,12:59:57,-
+179,8,Employee Laptop,Healthy,59.72,69.06,-,-,0,-,-,13:00:13,-
+180,2,Router,Healthy,100.06,54.62,-,-,0,-,-,13:00:15,-
+181,2,Router,Healthy,89.59,114.17,-,-,0,-,-,13:00:35,-
+182,8,Employee Laptop,Healthy,63.21,48.67,-,-,0,-,-,13:00:39,-
+183,4,Database Server,Healthy,96.11,42.4,-,-,0,-,-,13:00:58,-
+184,7,File Server,Healthy,69.7,64.75,-,-,0,-,-,13:01:11,-
+185,4,Database Server,Healthy,22.69,68.8,-,-,0,-,-,13:01:24,-
+186,5,Workstation,Healthy,55.2,115.2,-,-,0,-,-,13:01:37,-
+187,9,IoT Device,Healthy,20.54,26.08,-,-,0,-,-,13:01:46,-
+188,3,Web Server,Healthy,103.7,57.63,-,-,0,-,-,13:02:02,-
+189,1,Firewall,Healthy,81.57,38.2,-,-,0,-,-,13:02:17,-
+190,4,Database Server,Healthy,105.15,59.27,-,-,0,-,-,13:02:30,-
+191,8,Employee Laptop,Healthy,50.55,29.24,-,-,0,-,-,13:02:42,-
+192,4,Database Server,Attack,76.61,96.48,Bot Traffic,High,0,Blocking IP & Isolating Node,Automated request pattern detected,13:03:00,13:03:09
+193,2,Router,Healthy,105.63,43.24,-,-,0,-,-,13:03:06,-
+194,8,Employee Laptop,Healthy,95.5,100.56,-,-,0,-,-,13:03:26,-
+195,2,Router,Healthy,52.23,118.03,-,-,0,-,-,13:03:35,-
+196,9,IoT Device,Healthy,75.48,42.55,-,-,0,-,-,13:03:51,-
+197,1,Firewall,Healthy,38.7,57.1,-,-,0,-,-,13:03:53,-
+198,2,Router,Healthy,39.83,84.45,-,-,0,-,-,13:04:06,-
+199,7,File Server,Healthy,67.74,37.11,-,-,0,-,-,13:04:10,-
+200,7,File Server,Healthy,68.16,118.21,-,-,0,-,-,13:04:30,-
